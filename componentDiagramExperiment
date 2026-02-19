@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1220" viewBox="0 0 1400 1220">
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1240" viewBox="0 0 1400 1240">
   <defs>
-    <!-- Drop shadow  -->
+    <!-- Drop shadow -->
     <filter id="ds" x="-20%" y="-20%" width="140%" height="140%">
       <feOffset dx="2" dy="2" result="off"/>
       <feGaussianBlur in="off" stdDeviation="2" result="blur"/>
@@ -8,338 +8,444 @@
         values="0 0 0 0 0
                 0 0 0 0 0
                 0 0 0 0 0
-                0 0 0 0.18 0" result="shadow"/>
+                0 0 0 0.14 0" result="shadow"/>
       <feMerge>
         <feMergeNode in="shadow"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
-    <!-- Dependency (open) arrow marker -->
-    <marker id="depOpen" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#333333" stroke-width="1.5"/>
+    <!-- ArchiMate serving/dependency arrow (open arrowhead) -->
+    <marker id="serving" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#555555" stroke-width="1.5"/>
     </marker>
 
-    <!-- Component icon -->
-    <symbol id="icon-component" viewBox="0 0 24 24">
-      <rect x="4" y="5" width="10" height="6" rx="1.5" fill="none" stroke="#555555" stroke-width="2"/>
-      <rect x="10" y="13" width="10" height="6" rx="1.5" fill="none" stroke="#555555" stroke-width="2"/>
+    <!--
+      ArchiMate Application Component icon (UML-style component: two small rectangles
+      protruding from left side of a larger rectangle). Rendered in top-right corner.
+    -->
+    <symbol id="icon-app-component" viewBox="0 0 20 20">
+      <!-- Main body -->
+      <rect x="5" y="2" width="13" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <!-- Two connector tabs on left -->
+      <rect x="1" y="5"  width="7" height="4" rx="0.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="1" y="11" width="7" height="4" rx="0.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+
+    <!--
+      ArchiMate Technology Node icon (3-D cube / box) for top-right corner.
+    -->
+    <symbol id="icon-tech-node" viewBox="0 0 20 20">
+      <!-- Front face -->
+      <rect x="3" y="7" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <!-- Top face (parallelogram) -->
+      <polyline points="3,7 7,3 19,3 19,13 15,17" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="15" y1="7" x2="19" y2="3" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="15" y1="7" x2="15" y2="17" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+
+    <!--
+      ArchiMate Data Object / Store icon (small cylinder) for top-right corner.
+    -->
+    <symbol id="icon-data-store" viewBox="0 0 20 20">
+      <ellipse cx="10" cy="5"  rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="2"  y1="5"  x2="2"  y2="15" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="18" y1="5"  x2="18" y2="15" stroke="currentColor" stroke-width="1.4"/>
+      <ellipse cx="10" cy="15" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+
+    <!--
+      ArchiMate Grouping element header tab (dashed outline, grey tab).
+    -->
+
+    <!-- Reusable layer-badge circle -->
+    <symbol id="badge-A" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="7" fill="#2D7DAE" opacity="0.85"/>
+      <text x="8" y="12" text-anchor="middle"
+            font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">A</text>
+    </symbol>
+    <symbol id="badge-T" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="7" fill="#3A8A3A" opacity="0.85"/>
+      <text x="8" y="12" text-anchor="middle"
+            font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">T</text>
     </symbol>
   </defs>
 
-  <!-- Title -->
-  <text x="700" y="38" text-anchor="middle"
+  <!-- =====================================================
+       TITLE
+       ===================================================== -->
+  <text x="700" y="36" text-anchor="middle"
         font-family="Segoe UI, Calibri, Arial, sans-serif"
-        font-size="18" font-weight="700" fill="#222222">
-    Abandoned Cart — ArchiMate Component View (Epsilon Stacked + Aligned)
+        font-size="17" font-weight="700" fill="#1A1A1A">
+    Abandoned Cart — ArchiMate Component View
+  </text>
+  <text x="700" y="56" text-anchor="middle"
+        font-family="Segoe UI, Calibri, Arial, sans-serif"
+        font-size="11" fill="#666666">
+    Application Layer (turquoise) · Technology Layer (green) · ArchiMate 3 notation
   </text>
 
-  <!-- =========================
-       PACKAGES (80px minimum gaps)
-       ========================= -->
+  <!-- =====================================================
+       HELPER: ArchiMate layer-color palette
+         Application layer fill  : #D4EEF7  border #4A8FA8
+         Technology layer fill   : #D0EED0  border #4A8A4A
+         Grouping container fill : #FFFFFF  border #888888 dashed
+         Grouping header tab     : #EEEEEE
+       ===================================================== -->
 
-  <!-- Web Experience -->
+  <!-- =====================================================
+       GROUP: Web Experience
+       ArchiMate Grouping element — dashed border, grey tab
+       ===================================================== -->
   <g id="pkg-web" filter="url(#ds)">
-    <rect x="50" y="80" width="360" height="360" rx="10" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
-    <rect x="50" y="80" width="190" height="26" rx="10" fill="#E8E8E8" stroke="#BBBBBB" stroke-width="1.5"/>
-    <text x="65" y="99" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555" font-weight="700">
-      Web Experience
-    </text>
+    <!-- Dashed grouping border -->
+    <rect x="50" y="78" width="360" height="370" rx="4"
+          fill="#FAFAFA" stroke="#888888" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <!-- Tab (label area) — solid top-left rectangle with label -->
+    <rect x="50" y="78" width="180" height="22" rx="4"
+          fill="#DDDDDD" stroke="#888888" stroke-width="1.5"/>
+    <text x="62" y="94" font-family="Segoe UI, Calibri, Arial, sans-serif"
+          font-size="10.5" fill="#333333" font-weight="700">Web Experience</text>
 
-    <!-- Liferay -->
+    <!-- ── Liferay Quote Journey: Application Component ── -->
     <g id="liferay">
-      <rect x="80" y="140" width="300" height="80" rx="6" fill="#B5EAFF" stroke="#4A90D9" stroke-width="2"/>
-      <use href="#icon-component" x="350" y="148" width="22" height="22"/>
-      <text x="95" y="168" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#333333" font-weight="700">
-        Liferay Quote Journey
-      </text>
-      <text x="95" y="188" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#333333">
-        Lead capture + inactivity timer
-      </text>
+      <rect x="72" y="132" width="300" height="84" rx="3"
+            fill="#D4EEF7" stroke="#4A8FA8" stroke-width="1.5"/>
+      <!-- Component icon (top-right, 20×20) -->
+      <use href="#icon-app-component" x="346" y="136" width="20" height="20"
+           color="#2D6F88"/>
+      <!-- Layer badge 'A' (top-left) -->
+      <use href="#badge-A" x="74" y="134" width="16" height="16"/>
+      <text x="96" y="164" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">Liferay Quote Journey</text>
+      <text x="96" y="182" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">Lead capture + inactivity timer</text>
+      <text x="96" y="198" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Application Component»</text>
     </g>
 
-    <!-- Abandonment Event Producer (>=80px below Liferay) -->
+    <!-- ── Abandonment Event Producer: Application Component ── -->
     <g id="event-producer">
-      <rect x="80" y="300" width="300" height="100" rx="6" fill="#B5EAFF" stroke="#4A90D9" stroke-width="2"/>
-      <use href="#icon-component" x="350" y="308" width="22" height="22"/>
-      <text x="95" y="330" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#333333" font-weight="700">
-        Abandonment Event Producer
-      </text>
-      <text x="95" y="350" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#333333">
-        Emits TransactionAbandoned
-      </text>
-      <text x="95" y="370" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#555555" font-style="italic">
-        Payload: leadId/session + context
-      </text>
+      <rect x="72" y="296" width="300" height="110" rx="3"
+            fill="#D4EEF7" stroke="#4A8FA8" stroke-width="1.5"/>
+      <use href="#icon-app-component" x="346" y="300" width="20" height="20"
+           color="#2D6F88"/>
+      <use href="#badge-A" x="74" y="298" width="16" height="16"/>
+      <text x="96" y="328" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">Abandonment Event Producer</text>
+      <text x="96" y="346" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">Emits TransactionAbandoned</text>
+      <text x="96" y="364" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#555555" font-style="italic">Payload: leadId/session + context</text>
+      <text x="96" y="380" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Application Component»</text>
     </g>
   </g>
 
-  <!-- Integration Layer (80px to the right of Web Experience: 410 + 80 = 490) -->
+  <!-- =====================================================
+       GROUP: Integration Layer
+       ===================================================== -->
   <g id="pkg-integration" filter="url(#ds)">
-    <rect x="490" y="80" width="360" height="360" rx="10" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
-    <rect x="490" y="80" width="210" height="26" rx="10" fill="#E8E8E8" stroke="#BBBBBB" stroke-width="1.5"/>
-    <text x="505" y="99" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555" font-weight="700">
-      Integration Layer
-    </text>
+    <rect x="490" y="78" width="360" height="370" rx="4"
+          fill="#FAFAFA" stroke="#888888" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <rect x="490" y="78" width="185" height="22" rx="4"
+          fill="#DDDDDD" stroke="#888888" stroke-width="1.5"/>
+    <text x="502" y="94" font-family="Segoe UI, Calibri, Arial, sans-serif"
+          font-size="10.5" fill="#333333" font-weight="700">Integration Layer</text>
 
-    <!-- MuleSoft API Gateway -->
+    <!-- ── MuleSoft API Gateway: Application Component ── -->
     <g id="mulesoft-api">
-      <rect x="520" y="140" width="300" height="80" rx="6" fill="#B5EAFF" stroke="#4A90D9" stroke-width="2"/>
-      <use href="#icon-component" x="790" y="148" width="22" height="22"/>
-      <text x="535" y="168" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#333333" font-weight="700">
-        MuleSoft API Gateway
-      </text>
-      <text x="535" y="188" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#333333">
-        createLead proxy + auth/quotas
-      </text>
+      <rect x="512" y="132" width="300" height="84" rx="3"
+            fill="#D4EEF7" stroke="#4A8FA8" stroke-width="1.5"/>
+      <use href="#icon-app-component" x="786" y="136" width="20" height="20"
+           color="#2D6F88"/>
+      <use href="#badge-A" x="514" y="134" width="16" height="16"/>
+      <text x="536" y="164" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">MuleSoft API Gateway</text>
+      <text x="536" y="182" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">createLead proxy + auth/quotas</text>
+      <text x="536" y="198" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Application Component»</text>
     </g>
 
-    <!-- MuleSoft Event Service -->
+    <!-- ── MuleSoft Event Service: Application Component ── -->
     <g id="mulesoft-event">
-      <rect x="520" y="300" width="300" height="110" rx="6" fill="#B5EAFF" stroke="#4A90D9" stroke-width="2"/>
-      <use href="#icon-component" x="790" y="308" width="22" height="22"/>
-      <text x="535" y="330" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#333333" font-weight="700">
-        MuleSoft Event Service
-      </text>
-      <text x="535" y="350" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#333333">
-        Receives /events + routes to Apollo
-      </text>
-      <text x="535" y="370" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#555555" font-style="italic">
-        Idempotency/dedup recommended
-      </text>
+      <rect x="512" y="296" width="300" height="110" rx="3"
+            fill="#D4EEF7" stroke="#4A8FA8" stroke-width="1.5"/>
+      <use href="#icon-app-component" x="786" y="300" width="20" height="20"
+           color="#2D6F88"/>
+      <use href="#badge-A" x="514" y="298" width="16" height="16"/>
+      <text x="536" y="328" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">MuleSoft Event Service</text>
+      <text x="536" y="346" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">Receives /events + routes to Apollo</text>
+      <text x="536" y="364" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#555555" font-style="italic">Idempotency/dedup recommended</text>
+      <text x="536" y="380" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Application Component»</text>
     </g>
   </g>
 
-  <!-- Epsilon Platform (80px to the right of Integration: 850 + 80 = 930) -->
+  <!-- =====================================================
+       GROUP: Epsilon Platform (Vendor)
+       ===================================================== -->
   <g id="pkg-epsilon" filter="url(#ds)">
-    <!-- Taller package to allow stacked components while preserving >=80px gaps -->
-    <rect x="930" y="80" width="420" height="820" rx="10" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
-    <rect x="930" y="80" width="250" height="26" rx="10" fill="#E8E8E8" stroke="#BBBBBB" stroke-width="1.5"/>
-    <text x="945" y="99" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555" font-weight="700">
-      Epsilon Platform (Vendor)
-    </text>
+    <rect x="930" y="78" width="420" height="840" rx="4"
+          fill="#FAFAFA" stroke="#888888" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <rect x="930" y="78" width="255" height="22" rx="4"
+          fill="#DDDDDD" stroke="#888888" stroke-width="1.5"/>
+    <text x="942" y="94" font-family="Segoe UI, Calibri, Arial, sans-serif"
+          font-size="10.5" fill="#333333" font-weight="700">Epsilon Platform (Vendor)</text>
 
-    <!-- STACKED CONTENTS (aligned to connector Y positions) -->
-    <!-- FuseMind centered at y=180 to align with MuleSoft API Gateway center -->
+    <!-- ── FuseMind: Application Component (external) ── -->
     <g id="fusemind">
-      <rect x="960" y="135" width="360" height="90" rx="6" fill="#E8E8E8" stroke="#999999" stroke-width="2"/>
-      <use href="#icon-component" x="1288" y="143" width="20" height="20"/>
-      <text x="975" y="163" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#555555" font-weight="700">
-        FuseMind
-      </text>
-      <text x="975" y="182" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555">
-        CDP AddLead
-      </text>
-      <text x="975" y="202" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-        lead/party link
-      </text>
+      <!-- External vendor elements use a slightly more muted turquoise -->
+      <rect x="960" y="130" width="360" height="100" rx="3"
+            fill="#C4DDE8" stroke="#4A8FA8" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <use href="#icon-app-component" x="1294" y="134" width="20" height="20"
+           color="#2D6F88"/>
+      <use href="#badge-A" x="962" y="132" width="16" height="16"/>
+      <text x="984" y="164" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">FuseMind</text>
+      <text x="984" y="182" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">CDP AddLead</text>
+      <text x="984" y="200" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#555555" font-style="italic">lead/party link</text>
+      <text x="984" y="216" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Application Component»</text>
     </g>
 
-    <!-- Apollo centered at y=355 to align with MuleSoft Event Service center -->
+    <!-- ── Apollo: Application Component (external) ── -->
     <g id="apollo">
-      <rect x="960" y="310" width="360" height="90" rx="6" fill="#E8E8E8" stroke="#999999" stroke-width="2"/>
-      <use href="#icon-component" x="1288" y="318" width="20" height="20"/>
-      <text x="975" y="338" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#555555" font-weight="700">
-        Apollo
-      </text>
-      <text x="975" y="357" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555">
-        Eligibility Engine
-      </text>
-      <text x="975" y="377" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-        prefs/DNC/caps
-      </text>
+      <rect x="960" y="310" width="360" height="100" rx="3"
+            fill="#C4DDE8" stroke="#4A8FA8" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <use href="#icon-app-component" x="1294" y="314" width="20" height="20"
+           color="#2D6F88"/>
+      <use href="#badge-A" x="962" y="312" width="16" height="16"/>
+      <text x="984" y="344" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">Apollo</text>
+      <text x="984" y="362" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">Eligibility Engine</text>
+      <text x="984" y="380" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#555555" font-style="italic">prefs/DNC/caps</text>
+      <text x="984" y="396" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Application Component»</text>
     </g>
 
-    <!-- Unica aligned with Services top-row center y=620 -->
+    <!-- ── Unica: Application Component (external) ── -->
     <g id="unica">
-      <rect x="960" y="575" width="360" height="90" rx="6" fill="#E8E8E8" stroke="#999999" stroke-width="2"/>
-      <use href="#icon-component" x="1288" y="583" width="20" height="20"/>
-      <text x="975" y="603" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#555555" font-weight="700">
-        Unica
-      </text>
-      <text x="975" y="622" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555">
-        Journey Orchestration
-      </text>
-      <text x="975" y="642" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-        abandoned cart journey
-      </text>
+      <rect x="960" y="575" width="360" height="100" rx="3"
+            fill="#C4DDE8" stroke="#4A8FA8" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <use href="#icon-app-component" x="1294" y="579" width="20" height="20"
+           color="#2D6F88"/>
+      <use href="#badge-A" x="962" y="577" width="16" height="16"/>
+      <text x="984" y="609" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">Unica</text>
+      <text x="984" y="627" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">Journey Orchestration</text>
+      <text x="984" y="645" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#555555" font-style="italic">abandoned cart journey</text>
+      <text x="984" y="661" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Application Component»</text>
     </g>
 
-    <!-- PCM aligned with Services bottom-row center y=790 -->
+    <!-- ── PCM: Application Component (external) ── -->
     <g id="pcm">
-      <rect x="960" y="745" width="360" height="90" rx="6" fill="#E8E8E8" stroke="#999999" stroke-width="2"/>
-      <use href="#icon-component" x="1288" y="753" width="20" height="20"/>
-      <text x="975" y="773" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#555555" font-weight="700">
-        PCM
-      </text>
-      <text x="975" y="792" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555">
-        Messaging Delivery
-      </text>
-      <text x="975" y="812" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-        delivery + engagement events
-      </text>
+      <rect x="960" y="755" width="360" height="100" rx="3"
+            fill="#C4DDE8" stroke="#4A8FA8" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <use href="#icon-app-component" x="1294" y="759" width="20" height="20"
+           color="#2D6F88"/>
+      <use href="#badge-A" x="962" y="757" width="16" height="16"/>
+      <text x="984" y="789" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">PCM</text>
+      <text x="984" y="807" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">Messaging Delivery</text>
+      <text x="984" y="825" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#555555" font-style="italic">delivery + engagement events</text>
+      <text x="984" y="841" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Application Component»</text>
     </g>
   </g>
 
-  <!-- Data & Compliance Services (below Web + Integration; side-by-side with Epsilon) -->
+  <!-- =====================================================
+       GROUP: Data & Compliance Services
+       ===================================================== -->
   <g id="pkg-data" filter="url(#ds)">
-    <rect x="50" y="520" width="800" height="340" rx="10" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
-    <rect x="50" y="520" width="245" height="26" rx="10" fill="#E8E8E8" stroke="#BBBBBB" stroke-width="1.5"/>
-    <text x="65" y="539" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555" font-weight="700">
-      Data & Compliance Services
-    </text>
+    <rect x="50" y="530" width="800" height="360" rx="4"
+          fill="#FAFAFA" stroke="#888888" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <rect x="50" y="530" width="250" height="22" rx="4"
+          fill="#DDDDDD" stroke="#888888" stroke-width="1.5"/>
+    <text x="62" y="546" font-family="Segoe UI, Calibri, Arial, sans-serif"
+          font-size="10.5" fill="#333333" font-weight="700">Data &amp; Compliance Services</text>
 
-    <!-- Top row (center y=620) -->
+    <!-- ── OneTrust: Application Component (consent/compliance) ── -->
     <g id="onetrust">
-      <rect x="80" y="580" width="330" height="80" rx="6" fill="#E8E8E8" stroke="#999999" stroke-width="2"/>
-      <text x="95" y="610" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#555555" font-weight="700">
-        OneTrust
-      </text>
-      <text x="95" y="630" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555">
-        Consent / Preferences Source
-      </text>
+      <rect x="72" y="578" width="330" height="90" rx="3"
+            fill="#D4EEF7" stroke="#4A8FA8" stroke-width="1.5"/>
+      <use href="#icon-app-component" x="376" y="582" width="20" height="20"
+           color="#2D6F88"/>
+      <use href="#badge-A" x="74" y="580" width="16" height="16"/>
+      <text x="96" y="612" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">OneTrust</text>
+      <text x="96" y="630" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">Consent / Preferences Source</text>
+      <text x="96" y="648" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Application Component»</text>
     </g>
 
+    <!-- ── ODS: Application Component / Data Store ── -->
     <g id="ods">
-      <rect x="490" y="580" width="330" height="80" rx="6" fill="#B5EAFF" stroke="#4A90D9" stroke-width="2"/>
-      <text x="505" y="610" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#333333" font-weight="700">
-        ODS — Interaction History
-      </text>
-      <text x="505" y="630" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#333333">
-        Outcomes + suppression basis
-      </text>
+      <rect x="490" y="578" width="330" height="90" rx="3"
+            fill="#D4EEF7" stroke="#4A8FA8" stroke-width="1.5"/>
+      <!-- Data store icon (cylinder) in top-right -->
+      <use href="#icon-data-store" x="784" y="582" width="20" height="20"
+           color="#2D6F88"/>
+      <use href="#badge-A" x="492" y="580" width="16" height="16"/>
+      <text x="514" y="612" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A4A" font-weight="700">ODS — Interaction History</text>
+      <text x="514" y="630" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A4A">Outcomes + suppression basis</text>
+      <text x="514" y="648" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A7A" font-style="italic">«Data Object»</text>
     </g>
 
-    <!-- Bottom row (center y=790) -->
+    <!-- ── Snowflake: Technology Node ── -->
     <g id="snowflake">
-      <rect x="80" y="750" width="330" height="80" rx="6" fill="#C9F2C9" stroke="#5BA55B" stroke-width="2"/>
-      <text x="95" y="780" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#333333" font-weight="700">
-        Snowflake
-      </text>
-      <text x="95" y="800" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#333333">
-        Data Platform / Warehouse
-      </text>
+      <rect x="72" y="758" width="330" height="90" rx="3"
+            fill="#D0EED0" stroke="#4A8A4A" stroke-width="1.5"/>
+      <use href="#icon-tech-node" x="376" y="762" width="20" height="20"
+           color="#2D6A2D"/>
+      <use href="#badge-T" x="74" y="760" width="16" height="16"/>
+      <text x="96" y="792" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A1A" font-weight="700">Snowflake</text>
+      <text x="96" y="810" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A1A">Data Platform / Warehouse</text>
+      <text x="96" y="828" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A3A" font-style="italic">«Technology Node»</text>
     </g>
 
+    <!-- ── Informatica: Technology Service (ETL/ELT pipelines) ── -->
     <g id="informatica">
-      <rect x="490" y="750" width="330" height="80" rx="6" fill="#C9F2C9" stroke="#5BA55B" stroke-width="2"/>
-      <text x="505" y="780" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="12" fill="#333333" font-weight="700">
-        Informatica IDMC/CA
-      </text>
-      <text x="505" y="800" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#333333">
-        ETL/ELT pipelines (batch/near-RT)
-      </text>
+      <rect x="490" y="758" width="330" height="90" rx="3"
+            fill="#D0EED0" stroke="#4A8A4A" stroke-width="1.5"/>
+      <use href="#icon-tech-node" x="784" y="762" width="20" height="20"
+           color="#2D6A2D"/>
+      <use href="#badge-T" x="492" y="760" width="16" height="16"/>
+      <text x="514" y="792" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="11.5" fill="#1A3A1A" font-weight="700">Informatica IDMC/CA</text>
+      <text x="514" y="810" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="10.5" fill="#1A3A1A">ETL/ELT pipelines (batch/near-RT)</text>
+      <text x="514" y="828" font-family="Segoe UI, Calibri, Arial, sans-serif"
+            font-size="9.5" fill="#3A6A3A" font-style="italic">«Technology Service»</text>
     </g>
   </g>
 
-  <!-- =========================
-       DEPENDENCIES (orthogonal, no overlap with unrelated objects)
-       ========================= -->
-  <g id="deps" stroke="#333333" stroke-width="1.5" fill="none" stroke-dasharray="6 5" marker-end="url(#depOpen)">
-    <!-- Liferay -> MuleSoft API (horizontal corridor) -->
-    <path d="M380 180 H520"/>
-    <text x="450" y="168" text-anchor="middle"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      createLead
-    </text>
+  <!-- =====================================================
+       RELATIONSHIPS (ArchiMate Serving / Flow)
+       Solid line + open arrowhead = Serving relationship
+       Dashed line = Flow / Triggering
+       ===================================================== -->
+  <g id="rels" stroke="#555555" stroke-width="1.5" fill="none" marker-end="url(#serving)">
 
-    <!-- Event Producer -> MuleSoft Event (horizontal corridor) -->
-    <path d="M380 350 H520"/>
-    <text x="450" y="338" text-anchor="middle"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      POST /events
-    </text>
+    <!-- Liferay -> MuleSoft API Gateway (Serving: createLead) -->
+    <path d="M372 174 H512" stroke-dasharray="none"/>
+    <text x="442" y="162" text-anchor="middle"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">createLead</text>
 
-    <!-- MuleSoft API -> FuseMind (aligned y=180; straight) -->
-    <path d="M820 180 H960"/>
-    <text x="890" y="168" text-anchor="middle"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      proxy → AddLead
-    </text>
+    <!-- Event Producer -> MuleSoft Event Service (Flow: POST /events) -->
+    <path d="M372 351 H512" stroke-dasharray="7 4"/>
+    <text x="442" y="339" text-anchor="middle"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">POST /events</text>
 
-    <!-- MuleSoft Event -> Apollo (aligned y=355; straight) -->
-    <path d="M820 355 H960"/>
-    <text x="890" y="343" text-anchor="middle"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      route event
-    </text>
+    <!-- MuleSoft API -> FuseMind (Serving: proxy → AddLead) -->
+    <path d="M812 174 H960" stroke-dasharray="none"/>
+    <text x="886" y="162" text-anchor="middle"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">proxy → AddLead</text>
 
-    <!-- Apollo -> Unica (vertical inside vendor box) -->
-    <path d="M1140 400 V575"/>
-    <text x="1152" y="498" text-anchor="start"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      journey trigger
-    </text>
+    <!-- MuleSoft Event -> Apollo (Serving: route event) -->
+    <path d="M812 351 H960" stroke-dasharray="7 4"/>
+    <text x="886" y="339" text-anchor="middle"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">route event</text>
 
-    <!-- Unica -> PCM (vertical inside vendor box) -->
-    <path d="M1140 665 V745"/>
-    <text x="1152" y="715" text-anchor="start"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      send
-    </text>
+    <!-- Apollo -> Unica (Triggering: journey trigger, vertical inside vendor box) -->
+    <path d="M1140 410 V575" stroke-dasharray="7 4"/>
+    <text x="1152" y="500" text-anchor="start"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">journey trigger</text>
 
-    <!-- Apollo -> OneTrust (route via right-side corridor then into the 80px gap between OneTrust and ODS; avoids crossing ODS) -->
-    <!-- Apollo left edge: (960,355) -> corridor x=890 -> down to y=620 -> left to x=470 (gap) -> left to OneTrust right edge x=410 -->
-    <path d="M960 355 H890 V620 H470 H410"/>
-    <text x="650" y="608" text-anchor="middle"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      consent lookup
-    </text>
+    <!-- Unica -> PCM (Triggering: send) -->
+    <path d="M1140 675 V755" stroke-dasharray="7 4"/>
+    <text x="1152" y="723" text-anchor="start"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">send</text>
 
-    <!-- Apollo -> ODS (caps/history; route to ODS right edge; avoids OneTrust) -->
-    <path d="M960 355 H890 V620 H820"/>
-    <text x="845" y="608" text-anchor="middle"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      caps/history
-    </text>
+    <!-- Apollo -> OneTrust (Access: consent lookup) -->
+    <path d="M960 360 H890 V623 H470 H402" stroke-dasharray="4 3"/>
+    <text x="640" y="611" text-anchor="middle"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">consent lookup</text>
 
-    <!-- PCM -> ODS (delivery/outcomes; come from corridor to ODS bottom-right corner; avoids crossing ODS interior) -->
-    <path d="M960 790 H890 V660 H820"/>
-    <text x="880" y="778" text-anchor="end"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      delivery/outcomes
-    </text>
+    <!-- Apollo -> ODS (Access: caps/history) -->
+    <path d="M960 360 H890 V623 H820" stroke-dasharray="4 3"/>
+    <text x="855" y="611" text-anchor="middle"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">caps/history</text>
 
-    <!-- Informatica -> ODS (vertical; aligns columns; no overlap) -->
-    <path d="M655 750 V660"/>
-    <text x="670" y="718" text-anchor="start"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      ETL → outcomes
-    </text>
+    <!-- PCM -> ODS (Flow: delivery/outcomes) -->
+    <path d="M960 800 H890 V668 H820" stroke-dasharray="4 3"/>
+    <text x="876" y="788" text-anchor="end"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">delivery/outcomes</text>
 
-    <!-- Informatica -> Snowflake (horizontal across the 80px gap between columns; no overlap) -->
-    <path d="M490 790 H410"/>
-    <text x="450" y="778" text-anchor="middle"
-          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      ETL/ELT
-    </text>
+    <!-- Informatica -> ODS (Association/Access: ETL outcomes) -->
+    <path d="M655 758 V668" stroke-dasharray="4 3"/>
+    <text x="670" y="720" text-anchor="start"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">ETL → outcomes</text>
+
+    <!-- Informatica -> Snowflake (Association: ETL/ELT) -->
+    <path d="M490 800 H402" stroke-dasharray="none"/>
+    <text x="446" y="788" text-anchor="middle"
+          font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="9.5" fill="#555555" font-style="italic">ETL/ELT</text>
   </g>
 
-  <!-- =========================
-       LEGEND (below all objects)
-       ========================= -->
-  <g id="legend" transform="translate(50,960)" filter="url(#ds)">
-    <rect x="0" y="0" width="1300" height="220" rx="10" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
-    <text x="16" y="26" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555" font-weight="700">Legend</text>
+  <!-- =====================================================
+       LEGEND
+       ===================================================== -->
+  <g id="legend" transform="translate(50,980)" filter="url(#ds)">
+    <rect x="0" y="0" width="1300" height="230" rx="4"
+          fill="#FFFFFF" stroke="#AAAAAA" stroke-width="1"/>
+    <text x="16" y="24" font-family="Segoe UI, Calibri, Arial, sans-serif"
+          font-size="11" fill="#333333" font-weight="700">Legend — ArchiMate 3 Notation (hosiaisluoma.fi style)</text>
 
-    <rect x="16" y="42" width="18" height="12" fill="#B5EAFF" stroke="#4A90D9" stroke-width="1.5"/>
-    <text x="42" y="52" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555">Internal application component</text>
+    <!-- App component (internal) -->
+    <rect x="16" y="38" width="50" height="26" rx="2" fill="#D4EEF7" stroke="#4A8FA8" stroke-width="1.5"/>
+    <use href="#badge-A" x="17" y="39" width="12" height="12"/>
+    <text x="74" y="56" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">Internal Application Component (Application layer)</text>
 
-    <rect x="16" y="64" width="18" height="12" fill="#E8E8E8" stroke="#999999" stroke-width="1.5"/>
-    <text x="42" y="74" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555">External/vendor component</text>
+    <!-- App component (external/vendor) - dashed border -->
+    <rect x="16" y="74" width="50" height="26" rx="2" fill="#C4DDE8" stroke="#4A8FA8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <use href="#badge-A" x="17" y="75" width="12" height="12"/>
+    <text x="74" y="92" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">External/Vendor Application Component (dashed border)</text>
 
-    <rect x="16" y="86" width="18" height="12" fill="#C9F2C9" stroke="#5BA55B" stroke-width="1.5"/>
-    <text x="42" y="96" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555">Technology / data platform</text>
+    <!-- Technology Node -->
+    <rect x="16" y="110" width="50" height="26" rx="2" fill="#D0EED0" stroke="#4A8A4A" stroke-width="1.5"/>
+    <use href="#badge-T" x="17" y="111" width="12" height="12"/>
+    <text x="74" y="128" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">Technology Node / Service (Technology layer)</text>
 
-    <line x1="16" y1="120" x2="64" y2="120" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#depOpen)"/>
-    <text x="74" y="124" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555">Dependency / integration contract</text>
+    <!-- Grouping -->
+    <rect x="16" y="146" width="50" height="26" rx="2" fill="#FAFAFA" stroke="#888888" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="74" y="164" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">Grouping (package boundary)</text>
 
-    <text x="16" y="156" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="11" fill="#555555" font-weight="700">Key Ideas</text>
-    <text x="16" y="176" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      Epsilon components are stacked and aligned to integration/service connector Y-levels (API→FuseMind, Events→Apollo, Services top/bottom rows→Unica/PCM).
-    </text>
-    <text x="16" y="196" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#666666" font-style="italic">
-      Connectors route through dedicated corridors and enter target boxes at edges/corners to avoid crossing unrelated objects.
+    <!-- Serving relationship -->
+    <line x1="16" y1="192" x2="60" y2="192" stroke="#555555" stroke-width="1.5" marker-end="url(#serving)"/>
+    <text x="74" y="196" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">Serving / Realization relationship</text>
+
+    <!-- Flow/Triggering relationship -->
+    <line x1="16" y1="215" x2="60" y2="215" stroke="#555555" stroke-width="1.5" stroke-dasharray="7 4" marker-end="url(#serving)"/>
+    <text x="74" y="219" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">Flow / Triggering / Access relationship</text>
+
+    <!-- Layer badge descriptions -->
+    <use href="#badge-A" x="430" y="38" width="12" height="12"/>
+    <text x="448" y="50" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">Application layer element</text>
+    <use href="#badge-T" x="430" y="60" width="12" height="12"/>
+    <text x="448" y="72" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">Technology layer element</text>
+    <text x="430" y="96" font-family="Segoe UI, Calibri, Arial, sans-serif" font-size="10" fill="#555555" font-style="italic">
+      Per ArchiMate 3: A=Application, T=Technology, B=Business, M=Motivation, S=Strategy, P=Physical, I=Implementation
     </text>
   </g>
 </svg>
